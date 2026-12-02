@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d32">
+<title>DIAMNIADIO TAEKWONDO CLUB</title>
+<style>
+:root{--navy:#101d32;--navy2:#1c304b;--gold:#e6bd64;--ink:#172235;--muted:#64748b;--bg:#f3f5f8;--line:#e4e8ef;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#101d32,#263f60);color:white;padding:22px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:var(--gold);color:#182338;display:grid;place-items:center;font-size:26px;font-weight:900}
+h1{font-size:18px;margin:0;letter-spacing:.5px}header p{margin:4px 0 0;color:#d8e0eb;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--gold);color:#172235}button.secondary{background:#ffffff18;color:white;border:1px solid #ffffff45}button.light{background:#e8edf4;color:#26364c}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1080px;margin:26px auto;padding:0 18px 48px}.hero{background:var(--navy);color:white;border-radius:22px;padding:28px;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center;overflow:hidden}
+.hero h2{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:8px 0 12px}.hero p{color:#d7e0eb;line-height:1.6;max-width:590px}.eyebrow{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1.5px}.hero-art{min-height:190px;border-radius:18px;background:radial-gradient(circle at 60% 35%,#526987,#1a2d46 58%,#101d32);display:grid;place-items:center;font-size:100px}
+.section{margin-top:28px}.section h2{font-size:22px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #1a2b4208}.price{font-size:29px;font-weight:850;margin:10px 0 2px}.price small{font-size:13px;color:var(--muted);font-weight:600}.tag{display:inline-block;padding:5px 9px;border-radius:30px;background:#edf7ef;color:#166534;font-size:11px;font-weight:800}.tag.gold{background:#fff5dd;color:#8a5a00}.card ul{padding-left:19px;color:#526176;line-height:1.9;font-size:14px}.card button{width:100%;margin-top:8px}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:12px;font-weight:750;color:#40516a;display:block;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #d8dee8;border-radius:10px;background:white;font:inherit;color:var(--ink)}.notice{background:#fff7e5;border:1px solid #f2dfad;color:#765316;border-radius:12px;padding:13px;font-size:13px;line-height:1.5}
+.hidden{display:none!important}.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f5f7fa;border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;font-size:25px;margin-top:6px}.stat span{color:var(--muted);font-size:12px}
+.course{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:13px 0}.course:first-of-type{border-top:0}.course small{display:block;color:var(--muted);margin-top:4px}
+footer{background:#101d32;color:#cbd5e1;padding:22px;text-align:center;font-size:12px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{min-height:130px;font-size:70px}.grid,.formrow{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr 1fr}header{padding:18px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🥋</div><div><h1>DIAMNIADIO TAEKWONDO CLUB</h1><p>Académie de formation en ligne</p></div></div>
+ <nav><button class="secondary" onclick="show('home')">Accueil</button><button class="secondary" onclick="show('student')">Espace élève</button><button onclick="show('admin')">Administration</button></nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero"><div><div class="eyebrow">APPRENDS • PROGRESSE • MAÎTRISE</div><h2>Le Taekwondo, où que tu sois.</h2><p>Retrouve des cours structurés, des techniques expliquées étape par étape et des programmes adaptés à ton niveau. Apprends à ton rythme depuis ton téléphone ou ton ordinateur.</p><button onclick="show('plans')">Découvrir les abonnements</button></div><div class="hero-art">🥋</div></div>
+ <div class="section" id="plans"><h2>Choisis ta formule</h2><p class="sub">Abonnements mensuels — prix maximum : 15 000 FCFA.</p>
+  <div class="grid">
+   <article class="card"><span class="tag">STANDARD</span><div class="price">10 000 <small>FCFA / mois</small></div><ul><li>Cours fondamentaux</li><li>Techniques de base</li><li>Poomsae débutant</li><li>Programmes d'entraînement</li></ul><button onclick="choosePlan('Standard',10000)">Choisir Standard</button></article>
+   <article class="card"><span class="tag gold">PREMIUM</span><div class="price">15 000 <small>FCFA / mois</small></div><ul><li>Tous les avantages Standard</li><li>Formations intermédiaires et avancées</li><li>Programmes exclusifs</li><li>Suivi de progression prévu</li></ul><button onclick="choosePlan('Premium',15000)">Choisir Premium</button></article>
+  </div>
+ </div>
+ <div class="section"><div class="notice"><b>Information importante :</b> cette maquette sert à présenter le parcours. Aucun paiement réel n'est effectué et aucun abonnement n'est activé par cette démonstration.</div></div>
+</section>
+<section id="signup" class="hidden">
+ <div class="card"><button class="light" onclick="show('home')">← Retour</button><h2>Créer mon compte élève</h2><p class="sub" id="selectedPlan">Formule sélectionnée</p>
+ <div class="formrow"><div><label>Nom complet</label><input id="studentName" placeholder="Ton nom"></div><div><label>Téléphone</label><input id="studentPhone" placeholder="+221 ..."></div></div>
+ <label>Adresse e-mail</label><input id="studentEmail" type="email" placeholder="nom@exemple.com">
+ <label>Niveau actuel</label><select id="studentLevel"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select>
+ <p class="notice" style="margin-top:16px">Dans la version réelle, cette étape sera reliée à un système sécurisé de création de compte et à un prestataire de paiement. Ne saisis pas de données personnelles dans cette maquette.</p>
+ <button onclick="demoSignup()">Voir l'étape suivante (démo)</button><p id="signupMsg" class="sub"></p></div>
+</section>
+<section id="student" class="hidden">
+ <div class="card"><div class="eyebrow">ESPACE ÉLÈVE</div><h2>Bienvenue dans ton espace de formation</h2><p class="sub">Dans l'application finale, connecte-toi avec l'adresse e-mail et le mot de passe créés lors de ton inscription.</p>
+ <div class="notice">L'accès aux vidéos réservées aux membres sera ouvert après confirmation du paiement par le prestataire, jamais sur la seule base d'une capture d'écran.</div>
+ <div class="section"><h2>Bibliothèque de cours — aperçu</h2>
+ <div class="course"><div><b>1. Positions fondamentales</b><small>Niveau débutant • 4 leçons</small></div><span class="tag">Standard</span></div>
+ <div class="course"><div><b>2. Techniques de coups de pied</b><small>Niveau débutant • 6 leçons</small></div><span class="tag">Standard</span></div>
+ <div class="course"><div><b>3. Poomsae</b><small>Progression par séquence</small></div><span class="tag">Standard</span></div>
+ <div class="course"><div><b>4. Techniques avancées</b><small>Niveau avancé • cours guidés</small></div><span class="tag gold">Premium</span></div>
+ </div></div>
+</section>
+<section id="admin" class="hidden">
+ <div class="card"><div class="eyebrow">ESPACE ADMINISTRATEUR</div><h2>Administration de l'académie</h2><p class="sub">Maquette de présentation du tableau de bord — l'authentification sécurisée sera ajoutée avant toute mise en production.</p>
+ <div class="notice"><b>Important :</b> ne partage jamais tes identifiants administrateur. La version finale devra utiliser une connexion sécurisée, une récupération de compte et une authentification renforcée. Pour les comptes marchands et les contrats de paiement, un parent ou représentant légal devra t'accompagner.</div>
+ <div class="section"><div class="dashboard"><div class="stat"><span>Abonnés actifs</span><b>—</b></div><div class="stat"><span>Encaissements confirmés</span><b>— FCFA</b></div><div class="stat"><span>À renouveler</span><b>—</b></div></div></div>
+ <div class="section"><h2>Gestion prévue</h2>
+ <div class="course"><div><b>Élèves et comptes</b><small>Consulter les membres et leur statut</small></div><span>👥</span></div>
+ <div class="course"><div><b>Formations et vidéos</b><small>Créer, modifier et publier des cours</small></div><span>🎬</span></div>
+ <div class="course"><div><b>Paiements et revenus</b><small>Consulter les transactions confirmées et frais</small></div><span>💳</span></div>
+ <div class="course"><div><b>Renouvellements</b><small>Suivre les dates d'échéance et rappels</small></div><span>📅</span></div>
+ </div></div>
+</section>
+</main>
+<footer>DIAMNIADIO TAEKWONDO CLUB • FCFA • Maquette de démonstration</footer>
+<script>
+let plan='Standard', amount=10000;
+function show(id){['home','signup','student','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
+function choosePlan(p,a){plan=p;amount=a;document.getElementById('selectedPlan').textContent='Formule '+p+' — '+a.toLocaleString('fr-FR')+' FCFA par mois';show('signup')}
+function demoSignup(){document.getElementById('signupMsg').textContent='Démo : le parcours d’inscription est présenté. Aucun compte n’a été créé et aucun paiement n’a été effectué.'}
+</script>
+</body>
+</html>
